@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshHarvest | Premium Fruits</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Premium Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo">
+            <h1>Fresh<span class="highlight">Harvest</span></h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for fresh fruits...">
+            <button id="search-btn">Search</button>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Filters -->
+        <section id="filters">
+            <div class="filter-group">
+                <label>Category:</label>
+                <select id="category-filter">
+                    <option value="all">All</option>
+                    <option value="citrus">Citrus</option>
+                    <option value="berries">Berries</option>
+                    <option value="tropical">Tropical</option>
+                    <option value="pome">Apples & Pears</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Max Price (per kg): ₹<span id="price-value">500</span></label>
+                <input type="range" id="price-range" min="50" max="500" value="500">
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="product-grid">
+            <!-- Products will be injected here by JS -->
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Your Cart</h2>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="totals">
+                <p>Total Weight: <span id="total-weight">0</span> kg</p>
+                <p>Total Price: ₹<span id="total-price">0</span></p>
+            </div>
+            <button id="checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <p>Items: <span id="checkout-count">0</span></p>
+                <p>Total: ₹<span id="checkout-total">0</span></p>
+            </div>
+            <form id="checkout-form" onsubmit="processOrder(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="text" placeholder="Valid Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <button type="submit" class="cta-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chat-widget">
+        <button id="chat-toggle-btn" onclick="toggleChat()">
+            💬
+        </button>
+        <div id="chat-window">
+            <div class="chat-header">
+                <h3>Fruit Assistant 🍓</h3>
+                <button onclick="toggleChat()">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">Hello! I'm your FreshHarvest assistant. Ask me about our fruits or
+                    prices! 🍏</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast">Item added to cart!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
